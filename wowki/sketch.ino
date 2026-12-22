@@ -1,4 +1,5 @@
 /* ============================================================================
+Author: Đinh Đức Mạnh
 -  LAB 3.1 - HE THONG QUAN LY NONG TRAI THONG MINH (HTTP POLLING)
 -  Board : ESP32 DevKit-C V4        Platform: Wokwi + Arduino framework
 -  Giao tiep: ESP32 <--(HTTPS POST /api/esp/sync)--> Node.js Server (Khong MQTT)
