@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "author": "Vu Dinh Hieu - KMA",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -153.3,
+      "left": 426.6,
+      "attrs": { "humidity": "68", "temperature": "33.3" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "soil",
+      "top": -97.3,
+      "left": 230.2,
+      "attrs": { "label": "Soil Moisture" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 160,
+      "left": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "tank",
+      "top": 273.8,
+      "left": 210.2,
+      "attrs": { "label": "Water Tank Level" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "rain",
+      "top": 467,
+      "left": 175,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "textRain",
+      "top": 438,
+      "left": 140,
+      "attrs": { "text": "Rain (Trai: Mua)" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnMode",
+      "top": 400,
+      "left": 400,
+      "attrs": { "color": "green", "label": "AUTO/MANUAL" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relayPump",
+      "top": -210,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relayLight",
+      "top": -60,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relayFan",
+      "top": 90,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "roof",
+      "top": 250,
+      "left": -330,
+      "attrs": { "label": "Roof / Mai che" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz",
+      "top": 380,
+      "left": -150,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd",
+      "top": -330,
+      "left": -60,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPump",
+      "top": -195,
+      "left": -160,
+      "attrs": { "resistance": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledPump",
+      "top": -282,
+      "left": -140.2,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rLight",
+      "top": -45,
+      "left": -160,
+      "attrs": { "resistance": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledLight",
+      "top": -118.8,
+      "left": -130.6,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rFan",
+      "top": 105,
+      "left": -160,
+      "attrs": { "resistance": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledFan",
+      "top": 34.8,
+      "left": -130.6,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": -230.4,
+      "left": -144,
+      "attrs": { "text": "Pump" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": -67.2,
+      "left": -134.4,
+      "attrs": { "text": "Light" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": 76.8,
+      "left": -124.8,
+      "attrs": { "text": "Fan" }
+    }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+    ["dht:VCC", "esp:3V3", "red", ["v0"]],
+    ["dht:GND", "esp:GND.2", "black", ["v0"]],
+    ["dht:SDA", "esp:15", "green", ["v0"]],
+    ["soil:VCC", "esp:3V3", "red", ["v0"]],
+    ["soil:GND", "esp:GND.2", "black", ["v0"]],
+    ["soil:SIG", "esp:34", "green", ["v0"]],
+    ["ldr:VCC", "esp:3V3", "red", ["v0"]],
+    ["ldr:GND", "esp:GND.2", "black", ["v0"]],
+    ["ldr:AO", "esp:35", "green", ["v0"]],
+    ["tank:VCC", "esp:3V3", "red", ["v0"]],
+    ["tank:GND", "esp:GND.2", "black", ["v0"]],
+    ["tank:SIG", "esp:32", "green", ["v0"]],
+    ["rain:2", "esp:4", "blue", ["v0"]],
+    ["rain:1", "esp:GND.2", "black", ["v0"]],
+    ["btnMode:1.l", "esp:5", "green", ["v0"]],
+    ["btnMode:2.l", "esp:GND.2", "black", ["v0"]],
+    ["relayPump:VCC", "esp:5V", "red", ["v0"]],
+    ["relayPump:GND", "esp:GND.1", "black", ["v0"]],
+    ["relayPump:IN", "esp:25", "orange", ["v0"]],
+    ["relayLight:VCC", "esp:5V", "red", ["v0"]],
+    ["relayLight:GND", "esp:GND.1", "black", ["v0"]],
+    ["relayLight:IN", "esp:26", "orange", ["v0"]],
+    ["relayFan:VCC", "esp:5V", "red", ["v0"]],
+    ["relayFan:GND", "esp:GND.1", "black", ["v0"]],
+    ["relayFan:IN", "esp:27", "orange", ["v0"]],
+    ["roof:V+", "esp:5V", "red", ["v0"]],
+    ["roof:GND", "esp:GND.1", "black", ["v0"]],
+    ["roof:PWM", "esp:13", "purple", ["v0"]],
+    ["bz:1", "esp:14", "yellow", ["v0"]],
+    ["bz:2", "esp:GND.1", "black", ["v0"]],
+    ["lcd:VCC", "esp:5V", "red", ["v0"]],
+    ["lcd:GND", "esp:GND.1", "black", ["v0"]],
+    ["lcd:SDA", "esp:21", "green", ["v0"]],
+    ["lcd:SCL", "esp:22", "green", ["v0"]],
+    ["esp:5V", "relayPump:COM", "red", ["v0"]],
+    ["relayPump:NO", "rPump:1", "orange", ["v0"]],
+    ["rPump:2", "ledPump:A", "orange", ["v0"]],
+    ["ledPump:C", "esp:GND.1", "black", ["v0"]],
+    ["esp:5V", "relayLight:COM", "red", ["v0"]],
+    ["relayLight:NO", "rLight:1", "orange", ["v0"]],
+    ["rLight:2", "ledLight:A", "orange", ["v0"]],
+    ["ledLight:C", "esp:GND.1", "black", ["v0"]],
+    ["esp:5V", "relayFan:COM", "red", ["v0"]],
+    ["relayFan:NO", "rFan:1", "orange", ["v0"]],
+    ["rFan:2", "ledFan:A", "orange", ["v0"]],
+    ["ledFan:C", "esp:GND.1", "black", ["v0"]]
+  ],
+  "dependencies": {}
+}
